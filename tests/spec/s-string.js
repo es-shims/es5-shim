@@ -57,6 +57,11 @@ describe('String', function () {
             expect(test.split(void 0, 0)).toEqual([]);
         });
 
+        it('ignores a final word boundary when splitting a nonempty string', function () {
+            expect('ab'.split(/\b/)).toEqual(['ab']);
+            expect('a b'.split(/\b/)).toEqual(['a', ' ', 'b']);
+        });
+
         describe('Tests from Steven Levithan', function () {
             it("''.split() results in ['']", function () {
                 expect(''.split()).toEqual(['']);

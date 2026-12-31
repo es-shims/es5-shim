@@ -2033,7 +2033,8 @@
                  */
                 var splitLimit = typeof limit === 'undefined' ? maxSafe32BitInt : ES.ToUint32(limit);
                 match = separatorCopy.exec(string);
-                while (match) {
+                // ES5 15.5.4.14 stops searching before the end of the string.
+                while (match && match.index < string.length) {
                     // `separatorCopy.lastIndex` is not reliable cross-browser
                     lastIndex = match.index + match[0].length;
                     if (lastIndex > lastLastIndex) {
@@ -2051,7 +2052,7 @@
                             });
                             /* eslint-enable no-loop-func */
                         }
-                        if (match.length > 1 && match.index < string.length) {
+                        if (match.length > 1) {
                             array_push.apply(output, arraySlice(match, 1));
                         }
                         lastLength = match[0].length;
